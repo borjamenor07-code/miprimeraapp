@@ -113,8 +113,14 @@ abstract class Navegacion {
           return "home";
         default:
           return "principal";
-      }  
+      }
   }
+  static Future <String> buscar() async {
+      print("Escribe el nombre o el id del pokemos que quieres buscar");
+      String respuesta = stdin.readLineSync() ?? "Error";
+      await Pokemon.obtenerPokemon(respuesta);
+      return "buscar";
+    }
 
   static bool _opcionInvalida(String opcion, int numero){ // Con este metodo hemos podido refactorizarlo. Es privado porque solo llamo desde dentro de mi clase, nunca voy a llamarlo desde fuera de mi clase. Es para cuando en el main pongas Navegacion. no te salga y no te moleste.
     return (int.tryParse(opcion) ?? 0) > numero || (int.tryParse(opcion) ?? 0)< 1 ; // Si el return es true la opcion es invalida pero si es false la opcion es valida. El TryParse sirve para que si se escribe una palabra no se parse y nos de 0.

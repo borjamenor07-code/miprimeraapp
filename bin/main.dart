@@ -18,8 +18,7 @@ void main() async {
         menu = Navegacion.home();
         break;
       case "buscar":  
-        print("Estamos trabajando en esta opcion");
-        menu = Navegacion.home();
+        menu = await Navegacion.buscar();
         break;
     }
     if(menu == "salir") {
